@@ -1,0 +1,5 @@
+gymnasium
+mss
+numpy
+python-xlib
+matplotlib

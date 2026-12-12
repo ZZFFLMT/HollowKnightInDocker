@@ -1,0 +1,30 @@
+services:
+  hkrl-lab:
+    image: pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel
+    container_name: hkrl-lab
+    hostname: hkrl
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    init: true
+    shm_size: "4g"
+    gpus:
+      - driver: nvidia
+        count: all
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video,graphics,display,compat32
+      VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/nvidia_icd.json
+      DISPLAY: :577
+      STEAM_COMPAT_CLIENT_INSTALL_PATH: /tmp/steam-empty
+      PYTHONPATH: /opt/hkrl
+    ports:
+      - "3389:3389"
+      - "3390:3390"
+      - "6080:6080"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./workspace:/workspace
+      - ./:/opt/hkrl:ro
+    security_opt:
+      - seccomp=unconfined
